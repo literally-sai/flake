@@ -480,11 +480,11 @@
         "nixvim": "nixvim"
       },
       "locked": {
-        "lastModified": 1788376346,
-        "narHash": "sha256-Rca/i0HId7L+irtSgQWhmyH6CGjbNHQ7kegqZ1ISgnA=",
+        "lastModified": 1796185053,
+        "narHash": "sha256-4xiMSGu9GbI0sNZ9+UxfieiX+EqfM0Zbzlr8429BkjU=",
         "owner": "literally-sai",
         "repo": "vermvim",
-        "rev": "6048f66ccf66ab702371a932be6d7f8451316c49",
+        "rev": "d38856692543228747517b0a3b720cdfbd9068d9",
         "type": "github"
       },
       "original": {

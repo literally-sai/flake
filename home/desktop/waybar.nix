@@ -36,7 +36,6 @@ in
 
       modules-right = [
         "privacy"
-        "custom/todo"
         "idle_inhibitor"
         "tray"
         "pulseaudio"
@@ -52,7 +51,6 @@ in
       "custom/os" = {
         format = "󱄅";
         tooltip = false;
-        on-click = "powermenu";
         on-click-right = "theme-changer next";
       };
 
@@ -126,17 +124,6 @@ in
             tooltip = true;
           }
         ];
-      };
-
-      "custom/todo" = {
-        exec = "todo bar";
-        return-type = "json";
-        interval = 900;
-        signal = 9;
-        format = "{}";
-        on-click = "todo menu";
-        on-click-right = "todo add";
-        on-click-middle = "todo clear";
       };
 
       idle_inhibitor = {

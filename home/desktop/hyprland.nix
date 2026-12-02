@@ -349,10 +349,14 @@ in
         hl.bind(mod .. " + C", hl.dsp.window.close())
         hl.bind(mod .. " + SHIFT + C", hl.dsp.window.kill())
 
+        hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("powermenu"))
+        hl.bind(mod .. " + N", hl.dsp.exec_cmd("todo menu"))
+        hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("todo add"))
+
         hl.bind(mod .. " + S", hl.dsp.exec_cmd("snap select"))
         hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("snap screen"))
         hl.bind(mod .. " + ALT + S", hl.dsp.exec_cmd("snap all"))
-        hl.bind(mod .. " + ALT + V", hl.dsp.exec_cmd("${clipboard}"))
+        hl.bind(mod .. " + CTRL + V", hl.dsp.exec_cmd("${clipboard}"))
         hl.bind(mod .. " + ALT + X", hl.dsp.exec_cmd("${pkgs.hyprpicker}/bin/hyprpicker -a"))
 
         hl.bind(mod .. " + H", hl.dsp.focus({ direction = "left" }))
@@ -364,11 +368,6 @@ in
         hl.bind(mod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
         hl.bind(mod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
         hl.bind(mod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
-
-        hl.bind(mod .. " + ALT + H", hl.dsp.window.resize({ x = -40, y = 0 }), { repeating = true })
-        hl.bind(mod .. " + ALT + L", hl.dsp.window.resize({ x = 40, y = 0 }), { repeating = true })
-        hl.bind(mod .. " + ALT + J", hl.dsp.window.resize({ x = 0, y = 40 }), { repeating = true })
-        hl.bind(mod .. " + ALT + K", hl.dsp.window.resize({ x = 0, y = -40 }), { repeating = true })
 
         hl.bind(mod .. " + V", hl.dsp.window.fullscreen({ action = "toggle" }))
         hl.bind(mod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
@@ -386,7 +385,6 @@ in
         hl.bind(mod .. " + CTRL + W", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
         hl.bind(mod .. " + CTRL + P", hl.dsp.exec_cmd("${locker}"))
         hl.bind(mod .. " + CTRL + T", hl.dsp.exec_cmd("theme-changer next"))
-        hl.bind(mod .. " + CTRL + R", hl.dsp.exec_cmd("hyprctl reload"))
         hl.bind(mod .. " + SHIFT + Q", hl.dsp.exit())
 
         for i = 1, 9 do
@@ -424,17 +422,16 @@ in
         hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
         hl.define_submap("resize", function()
-          hl.bind("H", hl.dsp.window.resize({ x = -40, y = 0 }), { repeating = true })
-          hl.bind("L", hl.dsp.window.resize({ x = 40, y = 0 }), { repeating = true })
-          hl.bind("J", hl.dsp.window.resize({ x = 0, y = 40 }), { repeating = true })
-          hl.bind("K", hl.dsp.window.resize({ x = 0, y = -40 }), { repeating = true })
-          hl.bind("Escape", hl.dsp.submap("default"))
-          hl.bind("Return", hl.dsp.submap("default"))
+          hl.bind("H", hl.dsp.exec_cmd([[hyprctl dispatch '"resizeactive", "-40 0"']]), { repeating = true })
+          hl.bind("L", hl.dsp.exec_cmd([[hyprctl dispatch '"resizeactive", "40 0"']]), { repeating = true })
+          hl.bind("J", hl.dsp.exec_cmd([[hyprctl dispatch '"resizeactive", "0 40"']]), { repeating = true })
+          hl.bind("K", hl.dsp.exec_cmd([[hyprctl dispatch '"resizeactive", "0 -40"']]), { repeating = true })
+          hl.bind("Escape", hl.dsp.submap("reset"))
+          hl.bind("Return", hl.dsp.submap("reset"))
         end)
 
         hl.bind(mod .. " + R", hl.dsp.submap("resize"))
       '';
-
       "50-autostart" = ''
         hl.on("hyprland.start", function()
           hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE")
