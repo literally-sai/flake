@@ -7,6 +7,10 @@ pkgs.writeShellScriptBin "snap" ''
   VIDEOS_DIR="$MEDIA_DIR/videos"
   mkdir -p "$PICTURES_DIR" "$VIDEOS_DIR"
 
+  focused_monitor() {
+    hyprctl monitors -j | jq -r '.[] | select(.focused) | .name'
+  }
+
   case "''${1:-}" in
     screen|all|select|film|film_selection|stop_recording)
       ;;
@@ -28,9 +32,7 @@ pkgs.writeShellScriptBin "snap" ''
   case "$1" in
     screen)
       FILENAME="$PICTURES_DIR/$(date +'%d-%m-%Y_%H%M%S').png"
-      grim -g "$(
-        swaymsg -t get_outputs -raw | jq -r '.[] | select(.focused) | .rect | "\(.x),\(.y) \(.width)x\(.height)"'
-      )" "$FILENAME"
+      grim -o "$(focused_monitor)" "$FILENAME"
       wl-copy < "$FILENAME"
       dunstify -i "$FILENAME" "Screenshot taken" "$(basename "$FILENAME")" -t 3000 -a "snap"
       echo "$FILENAME"
@@ -52,9 +54,7 @@ pkgs.writeShellScriptBin "snap" ''
       ;;
     film)
       FILENAME="$VIDEOS_DIR/$(date +'%d-%m-%Y_%H%M%S').mp4"
-      wf-recorder --audio="$(wpctl inspect @DEFAULT_AUDIO_SINK@ | awk '/node.name = / {gsub(/"/, "", $3); print $3 ".monitor"}')" -f "$FILENAME" -g "$(
-        swaymsg -t get_outputs -raw | jq -r '.[] | select(.focused) | .rect | "\(.x),\(.y) \(.width)x\(.height)"'
-      )"
+      wf-recorder --audio="$(wpctl inspect @DEFAULT_AUDIO_SINK@ | awk '/node.name = / {gsub(/"/, "", $3); print $3 ".monitor"}')" -f "$FILENAME" -o "$(focused_monitor)"
       dunstify "Recording saved" "$(basename "$FILENAME")" -t 3000 -a "snap"
       echo "$FILENAME"
       ;;
@@ -71,7 +71,7 @@ pkgs.writeShellScriptBin "snap" ''
         exit 0
       else
         dunstify "No recording to stop" "No active wf-recorder process found." -t 3000 -a "snap"
-        exit 1 
+        exit 1
       fi
       ;;
   esac

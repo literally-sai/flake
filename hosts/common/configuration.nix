@@ -52,13 +52,6 @@ in
     config.common.default = [ "hyprland" "gtk" ];
   };
 
-  nixpkgs.overlays = [
-    inputs.rust-overlay.overlays.default
-    (final: prev: {
-      bevy-cli = inputs.bevy_cli.packages.${prev.stdenv.hostPlatform.system}.default;
-    })
-  ];
-
   hardware = {
     enableRedistributableFirmware = true;
     graphics = {

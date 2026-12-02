@@ -7,7 +7,6 @@ let
   imports = map (name: ./. + "/${name}") nixFiles;
 in
 {
-
   imports = imports;
 
   home.packages = with pkgs; [
@@ -24,8 +23,6 @@ in
     bibata-cursors
     brightnessctl
     dunst
-    grim
-    bibata-cursors
     openssl.dev
     localsend
     vlc

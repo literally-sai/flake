@@ -20,12 +20,10 @@ in
     tmux
     exiftool
     wl-clipboard
-    todo
     zip
     yazi
     ripgrep
     openvpn
-    git
     gh
     bluez
     bluez-tools
